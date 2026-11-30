@@ -39,6 +39,6 @@ export async function updateProduct(id, formData) {
 }
 
 export async function deleteProduct(id) {
-    let response = await api.delete(`/admin/delete/${id}`)
+    let response = await api.delete(`/products/admin/delete/${id}`)
     return response.data
 }
