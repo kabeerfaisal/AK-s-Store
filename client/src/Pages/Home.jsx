@@ -3,10 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import HeroCarousel from '../Components/user/Carouseltemp';
 import GetProductsByFilter from '../hooks/GetProductsByFilter';
 import ProductCard from '../Components/user/productCard';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useCategories } from '../hooks/CategoriesHook';
 
 const HomePage = () => {
   const navigate = useNavigate()
+
+  const { categories, loading: categoriesLoading } = useCategories({ activeOnly: true });
 
   const { products: featuredProducts = [], loading: featuredLoading } = GetProductsByFilter({
     category: 'all',
@@ -16,6 +19,8 @@ const HomePage = () => {
     category: 'all',
     initialSort: 'newest'
   })
+
+  const topCategories = useMemo(() => categories.slice(0, 4), [categories]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -46,43 +51,48 @@ const HomePage = () => {
                 </h2>
               </div>
               <span className="hidden sm:block text-xs font-mono text-[#E8DFD1]/50 uppercase tracking-widest">
-                [ 04 Main Collections ]
+                [ 0{topCategories.length || 4} Main Collections ]
               </span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-              {['Apparel', 'Bags', 'Jewelry', 'Accessories'].map((category, index) => (
-                <div
-                  key={category}
-                  onClick={() => navigate(`/shop?category=${category}`)}
-                  className="group relative h-56 sm:h-64 md:h-80 rounded-2xl overflow-hidden cursor-pointer border border-[#E8DFD1]/15 bg-[#1A0505] hover:border-[#F3C97A]/50 transition-all duration-500 shadow-xl"
-                >
-                  {/* Category Image with Hover Zoom */}
-                  <img
-                    src={`https://picsum.photos/600/800?random=${index + 10}`}
-                    alt={category}
-                    className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.8] contrast-[1.1] group-hover:scale-110 group-hover:brightness-100 transition-all duration-700 ease-out"
-                  />
+              {topCategories.map((category, index) => {
+                const coverImage =
+                  category.image?.url || `https://picsum.photos/600/800?random=${index + 10}`;
 
-                  {/* Dark Gradient Mask for Legibility */}
-                  <div className="absolute inset-0 bg-linear-to-t from-[#1A0505] via-[#1A0505]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-300" />
+                return (
+                  <div
+                    key={category._id}
+                    onClick={() => navigate(`/shop?category=${encodeURIComponent(category.name)}`)}
+                    className="group relative h-56 sm:h-64 md:h-80 rounded-2xl overflow-hidden cursor-pointer border border-[#E8DFD1]/15 bg-[#1A0505] hover:border-[#F3C97A]/50 transition-all duration-500 shadow-xl"
+                  >
+                    {/* Category Cover Image */}
+                    <img
+                      src={coverImage}
+                      alt={category.name}
+                      className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.8] contrast-[1.1] group-hover:scale-110 group-hover:brightness-100 transition-all duration-700 ease-out"
+                    />
 
-                  {/* Top Index Marker */}
-                  <div className="absolute top-4 left-4 z-10 font-mono text-xs text-[#F3C97A] opacity-80">
-                    0{index + 1}
+                    {/* Dark Gradient Mask */}
+                    <div className="absolute inset-0 bg-linear-to-t from-[#1A0505] via-[#1A0505]/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-300" />
+
+                    {/* Top Index Marker */}
+                    <div className="absolute top-4 left-4 z-10 font-mono text-xs text-[#F3C97A] opacity-80">
+                      0{index + 1}
+                    </div>
+
+                    {/* Bottom Label & Arrow */}
+                    <div className="absolute left-4 right-4 bottom-4 z-10 flex items-center justify-between">
+                      <span className="text-white font-serif text-xl sm:text-2xl tracking-wide drop-shadow-md group-hover:text-[#F3C97A] transition-colors duration-300 truncate pr-2">
+                        {category.name}
+                      </span>
+                      <span className="w-8 h-8 shrink-0 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-[#8C1515] group-hover:border-[#8C1515] transition-all duration-300 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </div>
                   </div>
-
-                  {/* Bottom Label & Arrow */}
-                  <div className="absolute left-4 right-4 bottom-4 z-10 flex items-center justify-between">
-                    <span className="text-white font-serif text-xl sm:text-2xl tracking-wide drop-shadow-md group-hover:text-[#F3C97A] transition-colors duration-300">
-                      {category}
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-[#8C1515] group-hover:border-[#8C1515] transition-all duration-300 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
@@ -121,8 +131,8 @@ const HomePage = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                  {newestProducts.slice(0, 4).map((item)=>(
-                    <ProductCard key={item._id} product={item}/>
+                  {newestProducts.slice(0, 4).map((item) => (
+                    <ProductCard key={item._id} product={item} />
                   ))}
                 </div>
               )}
@@ -159,8 +169,8 @@ const HomePage = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                  {featuredProducts.slice(0, 4).map((item)=>(
-                    <ProductCard key={item._id} product={item}/>
+                  {featuredProducts.slice(0, 4).map((item) => (
+                    <ProductCard key={item._id} product={item} />
                   ))}
                 </div>
               )}
