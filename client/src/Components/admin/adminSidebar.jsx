@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
-  LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, ShieldCheck, X
+  LayoutDashboard, Package, Tags, ShoppingCart, Users, Settings, LogOut, ShieldCheck, X
 } from 'lucide-react';
 import { useAuth } from '../../hooks/AuthHook'; 
 
@@ -12,6 +12,7 @@ function AdminSidebar({ isOpen, setIsOpen }) {
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
     { name: 'Products', path: '/admin/products', icon: Package },
+    { name: 'Categories', path: '/admin/categories', icon: Tags },
     { name: 'Orders', path: '/admin/orders', icon: ShoppingCart },
     { name: 'Customers', path: '/admin/customers', icon: Users },
     { name: 'Settings', path: '/admin/settings', icon: Settings },

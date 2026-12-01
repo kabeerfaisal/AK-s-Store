@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FiFilter, FiChevronDown, FiX, FiSearch, FiShoppingBag, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import GetProductsByFilter from '../hooks/GetProductsByFilter';
 import ProductCard from '../Components/user/productCard';
 import { useEffect } from 'react';
+import { useCategories } from '../hooks/CategoriesHook';
 
 
 const ShopPage = () => {
@@ -12,6 +13,8 @@ const ShopPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const currentCategory = searchParams.get('category') || 'all';
+
+  const { categories, loading: categoriesLoading } = useCategories({ activeOnly: true });
 
   const {
     products,
@@ -30,6 +33,11 @@ const ShopPage = () => {
     category: currentCategory
   });
 
+  const categoriesList = useMemo(
+    () => ['all', ...categories.map((cat) => cat.name)],
+    [categories]
+  );
+
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value)
     setPage(1)
@@ -43,17 +51,9 @@ const ShopPage = () => {
       updatedParams.set('category', cat);
     }
     setSearchParams(updatedParams);
-    setPage(1); // Reset to page 1 on category change
+    setPage(1);
+    setIsMobileFiltersOpen(false); // Reset to page 1 on category change
   };
-
-  const categoriesList = [
-    'all',
-    'Bags',
-    'Accessories',
-    'Footwear',
-    'Apparel',
-    'Jewelry'
-  ];
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -74,7 +74,7 @@ const ShopPage = () => {
             {/* Page Header & Top Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#E8DFD1]/15 pb-6 mb-8 pt-4">
               <div>
-                <h1 className="text-3xl font-extrabold text-white tracking-tight">All Products</h1>
+                <h1 className="text-3xl font-extrabold text-white tracking-tight">{currentCategory === 'all' ? 'All Products' : currentCategory}</h1>
                 <p className="text-sm text-[#F3C97A] mt-1">Explore our exclusive collection</p>
               </div>
 
@@ -147,25 +147,37 @@ const ShopPage = () => {
                   {/* Categories */}
                   <div className="border-t border-[#E8DFD1] pt-5">
                     <h3 className="text-xs font-bold text-[#1A0505]  md:text-[#F3C97A] mb-3 tracking-wider uppercase">Categories</h3>
-                    <div className="space-y-2.5">
-                      {categoriesList.map((cat, idx) => {
-                        const isSelected = currentCategory.toLowerCase() === cat.toLowerCase();
-                        return (
-                          <button key={idx}
-                            onClick={() => {
-                              handleCategorySelect(cat)
-                            }}
-                            className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-between 
-                              ${isSelected
-                                ? 'bg-[#F3C97A] text-[#1A0505] font-bold'
-                                : 'md:text-white text-[#1A0505]  hover:bg-stone-100 hover:text-[#1A0505]'
-                              }`}>
-                            <span className="capitalize">{cat === 'all' ? 'All Categories' : cat}</span>
-                            {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white"></span>}
-                          </button>
-                        )
-                      })}
-                    </div>
+                    {categoriesLoading ? (
+                      <div className="space-y-2 animate-pulse">
+                        {[...Array(5)].map((_, idx) => (
+                          <div key={idx} className="h-9 rounded-lg bg-white/10" />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {categoriesList.map((cat) => {
+                          const isSelected = currentCategory.toLowerCase() === cat.toLowerCase();
+                          return (
+                            <button
+                              type="button"
+                              key={cat}
+                              onClick={() => handleCategorySelect(cat)}
+                              className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-between ${isSelected
+                                  ? 'bg-[#F3C97A] text-[#1A0505] font-bold'
+                                  : 'md:text-white text-[#1A0505] hover:bg-stone-100 hover:text-[#1A0505]'
+                                }`}
+                            >
+                              <span className="capitalize">
+                                {cat === 'all' ? 'All Categories' : cat}
+                              </span>
+                              {isSelected && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#1A0505]" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   {/* Price Filter */}

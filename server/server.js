@@ -8,6 +8,7 @@ import { cartRoutes } from "./src/routes/cartRoutes.js";
 import orderRoutes from "./src/routes/orderRoutes.js";
 import { customerRoutes } from "./src/routes/customerRoutes.js";
 import { dashboardRoutes } from "./src/routes/dashboardRoutes.js";
+import { categoryRoutes } from "./src/routes/categoryRoutes.js";
 
 
 
@@ -27,6 +28,7 @@ app.use('/api/cart', cartRoutes )
 app.use('/api/order', orderRoutes )
 app.use('/api/customer', customerRoutes)
 app.use('/api', dashboardRoutes)
+app.use('/api/categories', categoryRoutes)
 
 
 

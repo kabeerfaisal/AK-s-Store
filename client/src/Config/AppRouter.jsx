@@ -22,6 +22,7 @@ import ForgotPasswordPage from '../Pages/ForgetPassword'
 import ResetPasswordPage from '../Pages/resetPassword'
 import RequireLogin from '../Components/RequiredLogin'
 import AdminCustomers from '../AdminPages/adminCustomer'
+import AdminCategories from '../AdminPages/AdminCategories'
 
 function AppRouter() {
   return (
@@ -53,6 +54,7 @@ function AppRouter() {
         <Route element={<AdminLayout />}>
           <Route path='/admin' element={<AdminDashboard />} />
           <Route path='/admin/products' element={<AdminProductPage />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
           <Route path='/admin/orders' element={<AdminOrders />} />
           <Route path='/admin/customers' element={<AdminCustomers />} />
 
