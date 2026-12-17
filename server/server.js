@@ -9,6 +9,7 @@ import orderRoutes from "./src/routes/orderRoutes.js";
 import { customerRoutes } from "./src/routes/customerRoutes.js";
 import { dashboardRoutes } from "./src/routes/dashboardRoutes.js";
 import { categoryRoutes } from "./src/routes/categoryRoutes.js";
+import healthRoutes from "./src/routes/healthRoutes.js";
 
 
 
@@ -22,6 +23,7 @@ app.get('/get',(req,res)=>{
     return res.json({message:"get api is working"})
 })
 
+app.use('/api/health', healthRoutes)
 app.use('/api/auth',authRoutes)
 app.use('/api/products', productRoutes )
 app.use('/api/cart', cartRoutes )

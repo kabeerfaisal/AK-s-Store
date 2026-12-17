@@ -1,8 +1,8 @@
-import api from "../Config/ApiConfig"
+import api, { safeGet } from "../Config/ApiConfig"
 
 
 export const getCart = async () => {
-    let response = await api.get('/cart')
+    let response = await safeGet('/cart')
     return response.data
 }
 

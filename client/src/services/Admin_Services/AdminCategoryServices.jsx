@@ -1,9 +1,9 @@
-import api from "../../Config/ApiConfig";
+import api, { safeGet } from "../../Config/ApiConfig";
 
 
 export const getCategories = async ({activeOnly = false} = {}) => {
     const query = activeOnly ? '?activeOnly=true' : '';   
-    const {data} = await  api.get(`/categories${query}`);
+    const {data} = await  safeGet(`/categories${query}`);
     return data;
 }
 

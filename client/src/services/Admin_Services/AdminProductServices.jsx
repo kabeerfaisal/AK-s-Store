@@ -1,4 +1,4 @@
-import api from "../../Config/ApiConfig";
+import api, { safeGet } from "../../Config/ApiConfig";
 
 
 export async function addProduct(formData) {
@@ -11,7 +11,7 @@ export async function addProduct(formData) {
 }
 
 export async function getProductsById(id) {
-    let response = await api.get(`/products/${id}`)
+    let response = await safeGet(`/products/${id}`)
     return response.data
 }
 
@@ -25,7 +25,7 @@ export async function getProductsByFilter(categoryId, params = {}) {
 
     const url = `/products/category/${categoryId}`;
     
-    let response = await api.get(url, { params: queryParams });
+    let response = await safeGet(url, { params: queryParams });
     return response.data;
 }
 

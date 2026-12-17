@@ -1,7 +1,7 @@
-import api from "../../Config/ApiConfig"
+import api, { safeGet } from "../../Config/ApiConfig"
 
 
 export const getDashboardStats = async () => {
-    const response = await api.get('/admin/dashboard')
+    const response = await safeGet('/admin/dashboard')
     return response.data
 }

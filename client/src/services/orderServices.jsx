@@ -1,4 +1,4 @@
-import api from "../Config/ApiConfig"
+import api, { safeGet } from "../Config/ApiConfig"
 
 
 export const createOrder = async (orderData) => {
@@ -7,17 +7,17 @@ export const createOrder = async (orderData) => {
 }
 
 export const getMyOrders = async () => {
-    let response = await api.get('/order')
+    let response = await safeGet('/order')
     return response.data
 }
 
 export const getOrderById = async (orderId) => {
-    let response = await api.get(`/order/${orderId}`)
+    let response = await safeGet(`/order/${orderId}`)
     return response.data
 }
 
 export const getAllOrders = async (status = 'All') => {
-    let response = await api.get(`/order/all?status=${status}`)
+    let response = await safeGet(`/order/all?status=${status}`)
     return response.data
 }
 

@@ -1,13 +1,13 @@
-import api from "../../Config/ApiConfig"
+import api, { safeGet } from "../../Config/ApiConfig"
 
 
 export const getAllCustomers = async () => {
-    const response = await api.get("/customer")
+    const response = await safeGet("/customer")
     return response.data
 }
 
 export const getCustomerDetails = async (id) => {
-    const response = await api.get(`/customer/${id}`)
+    const response = await safeGet(`/customer/${id}`)
     return response.data
 }
 
